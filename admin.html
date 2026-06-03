@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>邀请码管理 — 战三国攻略站</title>
+  <style>
+    :root {
+      --bg: #f4eddf;
+      --ink: #22190f;
+      --muted: #5c4a3a;
+      --line: #dcc9aa;
+      --accent: #b23a2b;
+      --accent-2: #126d6c;
+      --gold: #c89b3c;
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, rgba(255,249,236,0.92), rgba(244,237,223,0.96));
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      padding: 32px 16px;
+    }
+
+    .admin-shell {
+      width: min(100%, 900px);
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 28px;
+      font-size: 15px;
+    }
+
+    /* ——— 登录区 ——— */
+    .admin-login {
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fffdf8;
+      text-align: center;
+      box-shadow: 0 14px 30px rgba(68,43,17,0.1);
+    }
+
+    .admin-login input {
+      width: 100%;
+      min-height: 48px;
+      padding: 8px 16px;
+      border: 2px solid rgba(138,106,34,0.3);
+      border-radius: 6px;
+      font: inherit;
+      font-size: 18px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .admin-login input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .admin-login button {
+      width: 100%;
+      min-height: 44px;
+      border: none;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--accent), #8f2f24);
+      color: #fffaf2;
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .admin-login button:hover { opacity: 0.9; }
+
+    /* ——— 面板区 ——— */
+    .admin-panel { display: none; }
+
+    .admin-panel.active { display: block; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 24px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fffdf8;
+    }
+
+    .toolbar label {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .toolbar input[type="number"] {
+      width: 60px;
+      min-height: 36px;
+      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font: inherit;
+    }
+
+    .toolbar button,
+    .btn {
+      min-height: 38px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fffdf8;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .toolbar button:hover,
+    .btn:hover { background: var(--bg); }
+
+    .btn-primary {
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: #0f5d5c; }
+
+    .btn-danger {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-danger:hover { background: rgba(178,58,43,0.08); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fffdf8;
+      text-align: center;
+    }
+
+    .stat-card b {
+      display: block;
+      font-size: 32px;
+      color: var(--accent-2);
+    }
+
+    .stat-card span {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .code-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fffdf8;
+      overflow: hidden;
+      font-size: 14px;
+    }
+
+    .code-table th,
+    .code-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+
+    .code-table th {
+      background: rgba(200,155,60,0.15);
+      font-weight: 900;
+      position: sticky;
+      top: 0;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .status.unused { background: rgba(18,109,108,0.1); color: var(--accent-2); }
+    .status.active { background: rgba(200,155,60,0.15); color: #6d5019; }
+    .status.revoked { background: rgba(178,58,43,0.1); color: var(--accent); }
+
+    .copy-hint {
+      cursor: pointer;
+      user-select: all;
+      font-family: monospace;
+      font-weight: 700;
+      color: var(--accent-2);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: #1c130b;
+      color: #fffaf2;
+      font-weight: 700;
+      font-size: 14px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="admin-shell">
+    <h1>⚔️ 邀请码管理</h1>
+    <p class="subtitle">战三国攻略站 · 主播后台</p>
+
+    <!-- 登录 -->
+    <div class="admin-login" id="loginBox">
+      <p style="margin-bottom:12px;font-weight:700;">请输入管理员密钥</p>
+      <input type="password" id="adminKeyInput" placeholder="Admin Key">
+      <button id="loginBtn">进入管理后台</button>
+      <p id="loginError" style="margin-top:8px;color:var(--accent);font-size:14px;min-height:20px;"></p>
+    </div>
+
+    <!-- 管理面板 -->
+    <div class="admin-panel" id="panel">
+
+      <div class="toolbar">
+        <label>生成数量:</label>
+        <input type="number" id="genCount" value="5" min="1" max="100">
+        <label>前缀:</label>
+        <input type="text" id="genPrefix" value="SZ4S" style="width:80px;min-height:36px;text-align:center;border:1px solid var(--line);border-radius:4px;font:inherit;text-transform:uppercase;">
+        <button class="btn-primary" id="genBtn">生成邀请码</button>
+        <button class="btn" id="refreshBtn" style="margin-left:auto;">刷新列表</button>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div style="overflow-x:auto;">
+        <table class="code-table">
+          <thead>
+            <tr>
+              <th>邀请码</th>
+              <th>状态</th>
+              <th>设备数</th>
+              <th>创建时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="codeBody">
+            <tr><td colspan="5" style="text-align:center;color:var(--muted);">加载中...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="margin-top:16px;color:var(--muted);font-size:13px;text-align:center;">
+        提示：点击邀请码可复制。新生成的码在首次部署时会自动初始化 10 个默认码，请在部署后立即用此面板生成自己的码并撤销默认码。
+      </p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const ADMIN_KEY = "sz4s_admin_key";
+      let adminKey = localStorage.getItem(ADMIN_KEY);
+
+      const loginBox = document.getElementById("loginBox");
+      const panel = document.getElementById("panel");
+      const loginError = document.getElementById("loginError");
+      const toast = document.getElementById("toast");
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2000);
+      }
+
+      function formatTime(ts) {
+        if (!ts) return "-";
+        const d = new Date(ts);
+        return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+      }
+
+      // --- 登录 ---
+      if (adminKey) {
+        loginBox.style.display = "none";
+        panel.classList.add("active");
+        loadCodes();
+      }
+
+      document.getElementById("loginBtn").addEventListener("click", () => {
+        const key = document.getElementById("adminKeyInput").value.trim();
+        if (!key) {
+          loginError.textContent = "请输入管理员密钥";
+          return;
+        }
+        // 测试密钥是否有效
+        fetch("/api/admin/list", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ admin_key: key }),
+        })
+          .then((r) => r.json())
+          .then((data) => {
+            if (data.ok) {
+              adminKey = key;
+              localStorage.setItem(ADMIN_KEY, key);
+              loginBox.style.display = "none";
+              panel.classList.add("active");
+              loadCodes();
+            } else {
+              loginError.textContent = data.error || "密钥错误";
+            }
+          })
+          .catch(() => {
+            loginError.textContent = "网络错误，请重试";
+          });
+      });
+
+      // --- 加载邀请码列表 ---
+      async function loadCodes() {
+        const res = await fetch("/api/admin/list", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ admin_key: adminKey }),
+        });
+        const data = await res.json();
+
+        if (!data.ok) {
+          document.getElementById("codeBody").innerHTML =
+            '<tr><td colspan="5" style="text-align:center;color:var(--accent);">加载失败：' + (data.error || "未知错误") + '</td></tr>';
+          return;
+        }
+
+        const codes = data.codes || [];
+        renderStats(codes);
+        renderTable(codes);
+      }
+
+      function renderStats(codes) {
+        const total = codes.length;
+        const unused = codes.filter((c) => c.status === "unused").length;
+        const active = codes.filter((c) => c.status === "active").length;
+        const revoked = codes.filter((c) => c.status === "revoked").length;
+
+        document.getElementById("stats").innerHTML = `
+          <div class="stat-card"><b>${total}</b><span>总数</span></div>
+          <div class="stat-card"><b style="color:var(--accent-2);">${unused}</b><span>未使用</span></div>
+          <div class="stat-card"><b style="color:#6d5019;">${active}</b><span>已激活</span></div>
+          <div class="stat-card"><b style="color:var(--accent);">${revoked}</b><span>已撤销</span></div>
+        `;
+      }
+
+      function renderTable(codes) {
+        const statusLabel = { unused: "未使用", active: "已激活", revoked: "已撤销" };
+
+        document.getElementById("codeBody").innerHTML = codes
+          .map(
+            (c) => `
+            <tr>
+              <td><span class="copy-hint" onclick="navigator.clipboard.writeText('${c.code}');this.nextElementSibling?.show?.()" title="点击复制">${c.code}</span></td>
+              <td><span class="status ${c.status}">${statusLabel[c.status] || c.status}</span></td>
+              <td>${c.used_by ? c.used_by.length : 0}</td>
+              <td>${formatTime(c.created_at)}</td>
+              <td>
+                ${c.status !== "revoked" ? `<button class="btn btn-danger" style="font-size:12px;min-height:28px;padding:0 8px;" onclick="void(revokeCode('${c.code}'))">撤销</button>` : "<span style='color:var(--muted);font-size:12px;'>-</span>"}
+              </td>
+            </tr>`
+          )
+          .join("");
+      }
+
+      // --- 生成邀请码 ---
+      document.getElementById("genBtn").addEventListener("click", async () => {
+        const count = parseInt(document.getElementById("genCount").value) || 5;
+        const prefix = document.getElementById("genPrefix").value.trim() || "SZ4S";
+
+        const res = await fetch("/api/admin/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ admin_key: adminKey, count, prefix }),
+        });
+        const data = await res.json();
+
+        if (data.ok) {
+          showToast(`已生成 ${data.codes.length} 个邀请码`);
+          loadCodes();
+        } else {
+          showToast("生成失败：" + (data.error || "未知错误"));
+        }
+      });
+
+      // --- 撤销邀请码 ---
+      window.revokeCode = async function (code) {
+        if (!confirm(`确定要撤销邀请码 ${code} 吗？撤销后该码无法再使用。`)) return;
+
+        const res = await fetch("/api/admin/revoke", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ admin_key: adminKey, code }),
+        });
+        const data = await res.json();
+
+        if (data.ok) {
+          showToast(`已撤销：${code}`);
+          loadCodes();
+        } else {
+          showToast("撤销失败：" + (data.error || "未知错误"));
+        }
+      };
+
+      // --- 刷新 ---
+      document.getElementById("refreshBtn").addEventListener("click", loadCodes);
+
+      // --- 表格点击复制 ---
+      document.getElementById("codeBody").addEventListener("click", (e) => {
+        const el = e.target.closest(".copy-hint");
+        if (el) {
+          navigator.clipboard.writeText(el.textContent.trim()).then(() => {
+            showToast("已复制：" + el.textContent.trim());
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

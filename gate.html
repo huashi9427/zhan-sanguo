@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>会员验证 — 《战三国》河北四挺柱攻略站</title>
+  <style>
+    :root {
+      --bg: #f4eddf;
+      --paper: #fff9ec;
+      --ink: #22190f;
+      --muted: #5c4a3a;
+      --line: #dcc9aa;
+      --accent: #b23a2b;
+      --accent-2: #126d6c;
+      --gold: #c89b3c;
+      --shadow: 0 18px 42px rgba(68, 43, 17, 0.15);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        linear-gradient(180deg, rgba(255,249,236,0.86), rgba(220,200,168,0.78)),
+        url("assets/images/hero-bg.png") center / cover no-repeat,
+        repeating-linear-gradient(45deg, rgba(162,122,48,0.06) 0 1px, transparent 1px 32px),
+        repeating-linear-gradient(-45deg, rgba(162,122,48,0.06) 0 1px, transparent 1px 32px);
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+    }
+
+    .gate-card {
+      width: min(100%, 440px);
+      padding: clamp(28px, 4vw, 44px);
+      border: 1px solid rgba(200, 155, 60, 0.34);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, #fffdf7, #fff8ea),
+        url("assets/images/paper-texture.png");
+      background-size: auto, 400px 400px;
+      box-shadow: 0 24px 60px rgba(68, 43, 17, 0.18);
+      text-align: center;
+      position: relative;
+    }
+
+    .gate-card::before {
+      content: "";
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 4px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+    }
+
+    .gate-icon {
+      font-size: 56px;
+      margin-bottom: 10px;
+      display: block;
+      filter: drop-shadow(0 4px 8px rgba(68,43,17,0.15));
+    }
+
+    h1 {
+      font-size: clamp(22px, 3.5vw, 28px);
+      font-weight: 900;
+      margin-bottom: 6px;
+      color: #1c130b;
+    }
+
+    .gate-sub {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .gate-sub strong {
+      color: var(--accent);
+    }
+
+    .input-group {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .invite-input {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 18px;
+      border: 2px solid rgba(138, 106, 34, 0.32);
+      border-radius: 8px;
+      background: #fffdf8;
+      color: var(--ink);
+      font: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .invite-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(200, 155, 60, 0.14);
+    }
+
+    .invite-input.error {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(178, 58, 43, 0.12);
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .submit-btn {
+      width: 100%;
+      min-height: 50px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #b23a2b, #8f2f24);
+      color: #fffaf2;
+      font: inherit;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 4px 0 #6b1f18, 0 8px 20px rgba(178, 58, 43, 0.24);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 #6b1f18, 0 12px 28px rgba(178, 58, 43, 0.3);
+    }
+
+    .submit-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #6b1f18, 0 4px 12px rgba(178, 58, 43, 0.2);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .error-msg {
+      min-height: 22px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 4px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .error-msg.show {
+      opacity: 1;
+    }
+
+    .gate-footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .gate-footer a {
+      color: var(--accent-2);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .spinner {
+      display: none;
+      width: 22px;
+      height: 22px;
+      border: 2px solid rgba(255,250,242,0.4);
+      border-top-color: #fffaf2;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      margin: 0 auto;
+    }
+
+    .submit-btn.loading .btn-text { display: none; }
+    .submit-btn.loading .spinner { display: block; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <div class="gate-card">
+    <span class="gate-icon">⚔️</span>
+    <h1>《战三国》攻略站</h1>
+    <p class="gate-sub">
+      本攻略为<strong>抖音直播会员</strong>专属内容<br>
+      本攻略为<strong>抖音直播会员</strong>专属<br>请输入<strong>密码</strong>进入
+    </p>
+
+    <div class="input-group">
+      <input
+        class="invite-input"
+        id="codeInput"
+        type="text"
+        placeholder="输入会员密码"
+        autocomplete="off"
+        type="password"
+        maxlength="32"
+      >
+      <button class="submit-btn" id="submitBtn" type="button">
+        <span class="btn-text">验证进入</span>
+        <span class="spinner"></span>
+      </button>
+    </div>
+
+    <p class="error-msg" id="errorMsg"></p>
+
+    <p class="gate-footer">
+      还没有密码？<br>
+      在抖音直播间<strong>开通会员</strong>后<br>
+      私信主播获取访问密码
+    </p>
+  </div>
+
+  <script src="gate.js"></script>
+</body>
+</html>

@@ -1,0 +1,2869 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>《战三国》河北四挺柱 / 四傻新手攻略</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4eddf;
+      --paper: #fff9ec;
+      --paper-2: #f7eddb;
+      --ink: #22190f;
+      --muted: #5c4a3a;
+      --line: #dcc9aa;
+      --accent: #b23a2b;
+      --accent-2: #126d6c;
+      --accent-3: #8a6a22;
+      --gold: #c89b3c;
+      --panel: #efe1c9;
+      --shadow: 0 18px 42px rgba(68, 43, 17, 0.15);
+      --shadow-strong: 0 28px 68px rgba(47, 28, 11, 0.22);
+      --radius: 8px;
+      --content: 1600px;
+      --page-pad: clamp(32px, 3vw, 48px);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: rgba(178, 58, 43, 0.18);
+      color: #1c130b;
+    }
+
+    body {
+      margin: 0;
+      background:
+        /* 暖色调渐变覆层 */
+        linear-gradient(180deg, rgba(255, 249, 236, 0.86) 0%, rgba(220, 200, 168, 0.78) 100%),
+        /* 地图皮纸 — 提供纹饰丰富度 */
+        url("assets/images/hero-bg.png"),
+        /* CSS 菱格纹 — 仿窗花/格子 */
+        repeating-linear-gradient(45deg, rgba(162, 122, 48, 0.06) 0 1px, transparent 1px 32px),
+        repeating-linear-gradient(-45deg, rgba(162, 122, 48, 0.06) 0 1px, transparent 1px 32px),
+        /* 纸纹颗粒感 */
+        url("assets/images/paper-texture.png");
+      background-size: auto, cover, auto, auto, 512px 512px;
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.72;
+      letter-spacing: 0;
+    }
+
+    /* ——— 金纹侧柱：桌面端左右裱边装饰 ——— */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 58px;
+      z-index: 0;
+      pointer-events: none;
+      background: url("assets/images/gold-border.png") center / auto 100vh repeat-y;
+      opacity: 0.22;
+      mix-blend-mode: multiply;
+    }
+
+    body::before {
+      left: 0;
+      border-right: 1px solid rgba(200, 155, 60, 0.12);
+    }
+
+    body::after {
+      right: 0;
+      border-left: 1px solid rgba(200, 155, 60, 0.12);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .page-shell {
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 249, 236, 0.9);
+      border-bottom: 1px solid rgba(138, 106, 34, 0.24);
+      backdrop-filter: blur(14px);
+    }
+
+    .topbar-inner {
+      width: min(calc(100% - (var(--page-pad) * 2)), var(--content));
+      margin: 0 auto;
+      padding: 10px 0;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      min-width: 0;
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      font-weight: 800;
+    }
+
+    .brand strong {
+      white-space: nowrap;
+      font-size: 18px;
+      color: #1c130b;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 13px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex: 0 0 auto;
+    }
+
+    .icon-button,
+    .mode-button {
+      border: 1px solid rgba(138, 106, 34, 0.32);
+      background: linear-gradient(180deg, #fffdf7, #f8edd9);
+      color: var(--ink);
+      min-height: 38px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 0 rgba(33, 27, 21, 0.06);
+    }
+
+    .icon-button {
+      width: 40px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .mode-button {
+      padding: 0 12px;
+      font-weight: 700;
+      color: var(--accent-2);
+    }
+
+    .mode-button:hover,
+    .icon-button:hover {
+      border-color: rgba(178, 58, 43, 0.42);
+      box-shadow: 0 6px 18px rgba(68, 43, 17, 0.12);
+    }
+
+    .hero {
+      width: min(calc(100% - (var(--page-pad) * 2)), var(--content));
+      margin: 34px auto 28px;
+      padding: clamp(34px, 3.2vw, 58px);
+      display: grid;
+      grid-template-columns: minmax(0, 0.65fr) minmax(360px, 0.35fr);
+      gap: clamp(24px, 3vw, 46px);
+      align-items: stretch;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(200, 155, 60, 0.48);
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at 26% 16%, rgba(246, 215, 149, 0.23), transparent 30%),
+        radial-gradient(circle at 86% 18%, rgba(178, 58, 43, 0.22), transparent 32%),
+        linear-gradient(135deg, #2d2117 0%, #17110c 52%, #0f0b08 100%),
+        url("assets/images/gold-border.png"),
+        url("assets/images/paper-texture.png");
+      background-size: auto, auto, auto, auto 100%, 420px 420px;
+      background-position: 0 0, 0 0, 0 0, right center, 0 0;
+      background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+      box-shadow: var(--shadow-strong);
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(90deg, rgba(246, 215, 149, 0.07) 0 1px, transparent 1px 118px),
+        repeating-linear-gradient(0deg, rgba(255, 248, 233, 0.035) 0 1px, transparent 1px 12px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.22));
+      mix-blend-mode: screen;
+      opacity: 0.55;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      z-index: 2;
+      pointer-events: none;
+      border: 1px solid rgba(246, 215, 149, 0.28);
+      border-radius: 6px;
+      box-shadow:
+        inset 0 0 0 1px rgba(246, 215, 149, 0.08),
+        0 0 30px rgba(200, 155, 60, 0.06);
+    }
+
+    .hero > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-copy {
+      min-width: 0;
+      position: relative;
+      padding: 0;
+    }
+
+    .hero-copy::before {
+      display: none;
+    }
+
+    .hero-copy::after {
+      display: none;
+    }
+
+    .hero-copy > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      margin: 0 0 12px;
+      color: var(--accent-2);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 99px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 1100px;
+      font-size: clamp(48px, 4.6vw, 92px);
+      font-weight: 900;
+      overflow-wrap: normal;
+      word-break: keep-all;
+      color: #1b120b;
+      text-shadow: 0 2px 0 rgba(255, 249, 236, 0.72);
+    }
+
+    .hero-copy h1 {
+      color: #fff8e9;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.58);
+    }
+
+    .title-chunk {
+      display: inline-block;
+    }
+
+    .title-chunk:first-child {
+      display: block;
+    }
+
+    .title-chunk:nth-child(3) {
+      margin-left: 0.12em;
+    }
+
+    .title-chunk + .title-chunk::before {
+      content: " ";
+    }
+
+    .hero-lead {
+      max-width: 1040px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: clamp(19px, 1.55vw, 26px);
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+    }
+
+    .hero-copy .eyebrow {
+      color: #f6d795;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.52);
+    }
+
+    .hero-copy .hero-lead {
+      color: rgba(255, 248, 233, 0.86);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.48);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 26px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(18, 109, 108, 0.24);
+      background: rgba(18, 109, 108, 0.09);
+      color: #0f5d5c;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .hero-copy .hero-badge {
+      border-color: rgba(246, 215, 149, 0.42);
+      background: rgba(18, 109, 108, 0.24);
+      color: #f6e0ad;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .hero-points {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .hero-point {
+      min-height: 112px;
+      padding: 17px;
+      border: 1px solid rgba(138, 106, 34, 0.24);
+      background: rgba(255, 253, 248, 0.82);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 18px rgba(68, 43, 17, 0.08);
+    }
+
+    .hero-copy .hero-point {
+      border-color: rgba(246, 215, 149, 0.24);
+      background: rgba(17, 12, 8, 0.58);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.24);
+      backdrop-filter: blur(2px);
+    }
+
+    .hero-point b {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--accent);
+      font-size: 17px;
+    }
+
+    .hero-copy .hero-point b {
+      color: #f6d795;
+    }
+
+    .hero-point span {
+      display: block;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .hero-copy .hero-point span {
+      color: rgba(255, 248, 233, 0.82);
+    }
+
+    .quick-panel {
+      min-width: 0;
+      align-self: center;
+      padding: clamp(22px, 2vw, 30px);
+      background:
+        linear-gradient(145deg, rgba(255, 248, 233, 0.14), rgba(255, 248, 233, 0.045)),
+        linear-gradient(180deg, rgba(20, 14, 9, 0.64), rgba(12, 9, 7, 0.82)),
+        url("assets/images/gold-border.png");
+      background-size: auto, auto, auto 100%;
+      background-position: 0 0, 0 0, right center;
+      background-repeat: no-repeat;
+      color: #fff8e9;
+      border-radius: var(--radius);
+      border: 1px solid rgba(246, 215, 149, 0.28);
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      backdrop-filter: blur(2px);
+    }
+
+    .quick-panel h2 {
+      color: #f6d795;
+      font-size: clamp(34px, 3vw, 50px);
+    }
+
+    .quick-panel ol {
+      margin: 0;
+      padding-left: 24px;
+    }
+
+    .quick-panel li {
+      margin: 5px 0;
+      padding-left: 2px;
+      font-size: clamp(16px, 1.05vw, 19px);
+      line-height: 1.6;
+    }
+
+    .quick-panel .quote {
+      margin-top: 8px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 248, 233, 0.18);
+      background: rgba(255, 248, 233, 0.08);
+      border-radius: var(--radius);
+      color: #f6d795;
+      font-size: clamp(16px, 1.08vw, 19px);
+      font-weight: 800;
+    }
+
+    .layout {
+      width: min(calc(100% - (var(--page-pad) * 2)), var(--content));
+      margin: 0 auto;
+      padding: 0 0 64px;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: clamp(24px, 2.4vw, 38px);
+      align-items: start;
+    }
+
+    .side-nav {
+      position: sticky;
+      top: 70px;
+      padding: 13px;
+      border: 1px solid rgba(138, 106, 34, 0.34);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(255, 253, 247, 0.96), rgba(248, 238, 219, 0.94));
+      box-shadow: 0 14px 30px rgba(68, 43, 17, 0.14);
+    }
+
+    .side-nav a {
+      display: block;
+      padding: 9px 11px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .side-nav a:hover,
+    .side-nav a:focus-visible {
+      border-color: rgba(18, 109, 108, 0.24);
+      background: linear-gradient(90deg, rgba(18, 109, 108, 0.1), rgba(200, 155, 60, 0.12));
+      color: var(--ink);
+      outline: none;
+    }
+
+    .side-nav a.active,
+    .side-nav a[aria-current="true"] {
+      border-color: rgba(178, 58, 43, 0.42);
+      background: linear-gradient(90deg, rgba(178, 58, 43, 0.18), rgba(200, 155, 60, 0.22));
+      color: #8f2f24;
+      box-shadow: inset 4px 0 0 var(--accent), 0 6px 14px rgba(68, 43, 17, 0.08);
+      font-weight: 900;
+    }
+
+    .content {
+      min-width: 0;
+      display: grid;
+      gap: 20px;
+    }
+
+    .section {
+      scroll-margin-top: 86px;
+      border: 1px solid rgba(138, 106, 34, 0.28);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(255, 249, 236, 0.96), rgba(248, 238, 219, 0.94)),
+        url("assets/images/paper-texture.png");
+      background-size: auto, 400px 400px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .section-header {
+      position: relative;
+      padding: 14px 22px;
+      border-bottom: 2px solid rgba(138, 106, 34, 0.24);
+      display: grid;
+      grid-template-columns: 5px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      justify-content: start;
+      background:
+        linear-gradient(90deg, rgba(239, 225, 201, 0.96), rgba(255, 249, 236, 0.88)),
+        url("assets/images/gold-border.png");
+      background-size: auto, auto 64px;
+      background-position: 0 0, right center;
+      background-repeat: no-repeat;
+    }
+
+    .section-header::before {
+      content: "";
+      width: 5px;
+      align-self: stretch;
+      min-height: 42px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--accent) 30%, #8f2f24);
+      box-shadow: 0 0 0 4px rgba(178, 58, 43, 0.08),
+                  inset 0 1px 2px rgba(255, 255, 255, 0.25);
+    }
+
+    .section-header > div {
+      min-width: 0;
+    }
+
+    .section-kicker {
+      margin-bottom: 3px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .section h2 {
+      font-size: clamp(26px, 2.25vw, 36px);
+      color: #1e150c;
+      font-weight: 900;
+    }
+
+    .section-header p {
+      max-width: 1080px;
+      margin: 4px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    #start,
+    #timeline,
+    #tactic,
+    #god {
+      border-color: rgba(178, 58, 43, 0.22);
+      box-shadow: var(--shadow-strong);
+    }
+
+    #start .section-header,
+    #timeline .section-header,
+    #tactic .section-header,
+    #god .section-header {
+      background:
+        linear-gradient(90deg, rgba(178, 58, 43, 0.15), rgba(239, 225, 201, 0.94)),
+        url("assets/images/gold-border.png");
+      background-size: auto, auto 64px;
+      background-position: 0 0, right center;
+      background-repeat: no-repeat;
+    }
+
+    #start .section-kicker,
+    #timeline .section-kicker,
+    #tactic .section-kicker,
+    #god .section-kicker {
+      color: #8f2f24;
+    }
+
+    .section-body {
+      padding: clamp(26px, 2.2vw, 34px);
+      display: grid;
+      gap: 24px;
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .info-box,
+    .step-card,
+    .mini-card,
+    .callout,
+    .placeholder {
+      border-radius: var(--radius);
+      border: 1px solid rgba(138, 106, 34, 0.24);
+      background: linear-gradient(180deg, #fffdf7, #fff8ea);
+      box-shadow: 0 8px 18px rgba(68, 43, 17, 0.08);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .info-box,
+    .step-card,
+    .mini-card {
+      min-width: 0;
+      padding: 20px;
+    }
+
+    .step-card {
+      position: relative;
+      min-height: 142px;
+    }
+
+    .step-no {
+      width: 34px;
+      height: 34px;
+      margin-bottom: 12px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #8f2f24);
+      color: #fffaf2;
+      font-weight: 900;
+    }
+
+    .step-card h3,
+    .mini-card h3,
+    .info-box h3 {
+      margin-bottom: 8px;
+      font-size: 21px;
+      font-weight: 900;
+    }
+
+    .mini-card h3 {
+      color: var(--accent-2);
+    }
+
+    .info-box h3 {
+      color: var(--accent);
+    }
+
+    p {
+      margin: 0;
+    }
+
+    ul,
+    ol {
+      margin: 8px 0 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      min-height: 34px;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 12px;
+      border: 1px solid rgba(18, 109, 108, 0.28);
+      background: rgba(18, 109, 108, 0.09);
+      color: #0f5d5c;
+      border-radius: 999px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .arrow {
+      color: var(--muted);
+      font-weight: 900;
+    }
+
+    .callout {
+      padding: 16px 18px;
+      border-left: 5px solid var(--accent);
+      background: linear-gradient(90deg, rgba(178, 58, 43, 0.11), rgba(255, 247, 233, 0.96));
+      font-weight: 800;
+      color: #341f14;
+    }
+
+    .callout small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: 14px;
+      padding: 16px;
+      border: 1px solid rgba(138, 106, 34, 0.24);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #fffdf7, #fff8ea);
+      box-shadow: 0 8px 18px rgba(68, 43, 17, 0.08);
+    }
+
+    .time-label {
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 18px;
+      line-height: 1.3;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid rgba(138, 106, 34, 0.26);
+      border-radius: var(--radius);
+      background: #fffdf8;
+      box-shadow: 0 8px 18px rgba(68, 43, 17, 0.07);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    th,
+    td {
+      padding: 17px 18px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 16px;
+      line-height: 1.68;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(200, 155, 60, 0.24), rgba(239, 225, 201, 0.96));
+      color: var(--ink);
+      font-weight: 900;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: rgba(247, 237, 219, 0.42);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .placeholder {
+      min-width: 0;
+      min-height: 220px;
+      padding: 18px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      border-style: dashed;
+      border-width: 2px;
+      background:
+        linear-gradient(135deg, rgba(24, 106, 112, 0.07), rgba(181, 63, 47, 0.06)),
+        #fffdf8;
+    }
+
+    .placeholder strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: clamp(22px, 3vw, 34px);
+    }
+
+    .placeholder span {
+      display: block;
+      max-width: 560px;
+      color: var(--muted);
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .tactic-groups {
+      display: grid;
+      gap: 22px;
+    }
+
+    .asset-row-group {
+      border: 1px solid rgba(138, 106, 34, 0.34);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255, 253, 247, 0.98), rgba(247, 237, 219, 0.96));
+      box-shadow: 0 16px 34px rgba(68, 43, 17, 0.13);
+      overflow: hidden;
+    }
+
+    .asset-row-summary {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 24px;
+      list-style: none;
+      cursor: pointer;
+      border-bottom: 1px solid transparent;
+      background:
+        linear-gradient(90deg, rgba(18, 109, 108, 0.12), rgba(200, 155, 60, 0.18), rgba(255, 249, 236, 0.92));
+    }
+
+    .asset-row-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .asset-row-summary h3 {
+      color: #1e150c;
+      font-size: clamp(20px, 2.4vw, 28px);
+    }
+
+    .asset-row-summary p {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .asset-row-summary::after {
+      content: "展开";
+      flex: 0 0 auto;
+      padding: 6px 12px;
+      border: 1px solid rgba(18, 109, 108, 0.32);
+      border-radius: 999px;
+      background: rgba(18, 109, 108, 0.1);
+      color: #0f5d5c;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .asset-row-group[open] > .asset-row-summary {
+      border-bottom-color: rgba(138, 106, 34, 0.24);
+    }
+
+    .asset-row-group[open] > .asset-row-summary::after {
+      content: "收起";
+    }
+
+    .asset-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+      padding: 24px;
+    }
+
+    .asset-card {
+      min-width: 0;
+      border: 1px solid rgba(138, 106, 34, 0.32);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #fffdf7, #fff8ea);
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(68, 43, 17, 0.12);
+    }
+
+    .asset-card.wide {
+      grid-column: 1 / -1;
+    }
+
+    .asset-card-header {
+      padding: 17px 18px 14px;
+      border-bottom: 1px solid rgba(138, 106, 34, 0.24);
+      background:
+        linear-gradient(90deg, rgba(18, 109, 108, 0.13), rgba(239, 225, 201, 0.88));
+    }
+
+    .asset-card-header h3 {
+      color: var(--accent-2);
+      font-size: 20px;
+    }
+
+    details.maintenance-note > summary.section-header {
+      cursor: pointer;
+      list-style: none;
+    }
+
+    details.maintenance-note > summary.section-header::-webkit-details-marker {
+      display: none;
+    }
+
+    details.maintenance-note > summary.section-header::after {
+      content: "展开";
+      flex: 0 0 auto;
+      padding: 3px 9px;
+      border: 1px dashed rgba(33, 27, 21, 0.22);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255, 253, 248, 0.72);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    details.maintenance-note[open] > summary.section-header::after {
+      content: "收起";
+    }
+
+    .maintenance-note {
+      opacity: 0.82;
+    }
+
+    .asset-stage {
+      position: relative;
+      min-height: 340px;
+      padding: 22px;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(180deg, rgba(255, 253, 247, 0.96), rgba(247, 237, 219, 0.96));
+    }
+
+    .asset-image {
+      display: none;
+      width: 100%;
+      max-height: 880px;
+      object-fit: contain;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      cursor: zoom-in;
+      box-shadow: 0 8px 22px rgba(68, 43, 17, 0.12);
+    }
+
+    .asset-stage.has-image:hover::after {
+      content: "点击放大";
+      position: absolute;
+      right: 26px;
+      bottom: 26px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(34, 25, 15, 0.78);
+      color: #fff8e9;
+      font-size: 13px;
+      font-weight: 900;
+      pointer-events: none;
+    }
+
+    .asset-stage.has-image .asset-image {
+      display: block;
+    }
+
+    .asset-stage.has-image .asset-placeholder {
+      display: none;
+    }
+
+    .asset-stage + .asset-stage {
+      border-top: 1px solid var(--line);
+    }
+
+    .asset-stage-inner {
+      width: 100%;
+      display: grid;
+      gap: 10px;
+    }
+
+    .asset-stage-label {
+      color: var(--accent-2);
+      font-weight: 900;
+      text-align: left;
+    }
+
+    .asset-placeholder {
+      width: 100%;
+      min-height: 220px;
+      padding: 18px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      border: 2px dashed rgba(138, 106, 34, 0.18);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(24, 106, 112, 0.04), rgba(181, 63, 47, 0.03)),
+        #fffdf8;
+    }
+
+    .asset-placeholder strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 22px;
+    }
+
+    .asset-placeholder span {
+      display: block;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .asset-caption {
+      padding: 17px 18px 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .asset-caption p {
+      color: var(--muted);
+    }
+
+    .guide-labels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .guide-label {
+      display: inline-flex;
+      max-width: 100%;
+      align-items: center;
+      min-height: 30px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .guide-label.required {
+      border-color: rgba(178, 58, 43, 0.45);
+      background: linear-gradient(180deg, rgba(178, 58, 43, 0.16), rgba(200, 155, 60, 0.16));
+      color: #8c2c20;
+    }
+
+    .guide-label.recommended {
+      border-color: rgba(18, 109, 108, 0.38);
+      background: rgba(18, 109, 108, 0.12);
+      color: #0f5d5c;
+    }
+
+    .guide-label.situational {
+      border-color: rgba(200, 155, 60, 0.42);
+      background: rgba(200, 155, 60, 0.14);
+      color: #6d5019;
+    }
+
+    .guide-label.avoid {
+      border-color: rgba(33, 27, 21, 0.2);
+      background: rgba(33, 27, 21, 0.08);
+      color: #4d433a;
+    }
+
+    .guide-label.pending {
+      border-style: dashed;
+      background: #fffdf8;
+      color: var(--muted);
+    }
+
+    .image-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(33, 27, 21, 0.82);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .image-modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .image-modal-panel {
+      position: relative;
+      width: min(100%, 1180px);
+      max-height: calc(100vh - 36px);
+      display: grid;
+      gap: 10px;
+      transform: scale(0.94);
+      transition: transform 0.28s ease;
+    }
+
+    .image-modal.open .image-modal-panel {
+      transform: scale(1);
+    }
+
+    .image-modal img {
+      width: 100%;
+      max-height: calc(100vh - 96px);
+      object-fit: contain;
+      border-radius: 8px;
+      background: #fff;
+      cursor: zoom-out;
+    }
+
+    .image-modal-caption {
+      color: #fffaf2;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .image-modal-close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(255, 250, 242, 0.36);
+      border-radius: 8px;
+      background: rgba(33, 27, 21, 0.72);
+      color: #fffaf2;
+      cursor: pointer;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    @media (max-width: 720px) {
+      .image-modal {
+        padding: 10px;
+      }
+
+      .image-modal-panel {
+        max-height: calc(100dvh - 20px);
+      }
+
+      .image-modal img {
+        max-height: calc(100dvh - 82px);
+      }
+    }
+
+    .position-grid {
+      display: grid;
+      gap: 8px;
+      width: min(100%, 620px);
+      margin: 8px auto 0;
+      grid-template-columns: repeat(5, minmax(42px, 1fr));
+    }
+
+    .slot {
+      min-height: 52px;
+      display: grid;
+      place-items: center;
+      border: 1px dashed rgba(33, 27, 21, 0.34);
+      border-radius: 6px;
+      background: rgba(255, 250, 242, 0.72);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .slot.hot {
+      border-style: solid;
+      background: rgba(178, 58, 43, 0.12);
+      color: #8f2f24;
+    }
+
+    .slot.core {
+      border-style: solid;
+      background: rgba(18, 109, 108, 0.12);
+      color: #0f5d5c;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--panel);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .footer {
+      width: min(calc(100% - (var(--page-pad) * 2)), var(--content));
+      margin: 0 auto;
+      padding: 0 0 36px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .presenter-deck {
+      display: none;
+    }
+
+    body.presenter {
+      --content: 1380px;
+      background:
+        linear-gradient(180deg, rgba(11, 8, 7, 0.72), rgba(12, 8, 6, 0.88)),
+        url("assets/images/live-bg.png") center / cover scroll no-repeat,
+        #181410;
+      color: #fff8e9;
+    }
+
+    body.presenter .lookup-mode,
+    body.presenter .footer,
+    body.presenter .icon-button {
+      display: none;
+    }
+
+    body.presenter .topbar {
+      background: rgba(24, 20, 16, 0.74);
+      border-bottom-color: rgba(200, 155, 60, 0.12);
+    }
+
+    body.presenter .brand strong,
+    body.presenter .brand span {
+      color: #fff8e9;
+      opacity: 0.86;
+    }
+
+    body.presenter .mode-button {
+      color: #fff8e9;
+      background: rgba(255, 248, 233, 0.055);
+      border-color: rgba(255, 248, 233, 0.18);
+      box-shadow: none;
+    }
+
+    body.presenter .presenter-deck {
+      display: block;
+      scroll-snap-type: y proximity;
+    }
+
+    .presenter-slide {
+      min-height: calc(100svh - 59px);
+      scroll-snap-align: start;
+      display: grid;
+      place-items: center;
+      padding: clamp(22px, 4vw, 54px);
+      border-bottom: 1px solid rgba(200, 155, 60, 0.2);
+      background:
+        linear-gradient(180deg, rgba(11, 8, 7, 0.62), rgba(12, 8, 6, 0.82)),
+        linear-gradient(135deg, rgba(178, 58, 43, 0.22), transparent 46%),
+        url("assets/images/live-bg.png") center / cover no-repeat;
+    }
+
+    .presenter-card {
+      width: min(100%, 1180px);
+      min-height: min(720px, calc(100svh - 130px));
+      padding: clamp(24px, 4vw, 58px);
+      display: grid;
+      align-content: center;
+      gap: clamp(20px, 3vw, 34px);
+      border: 1px solid rgba(200, 155, 60, 0.44);
+      border-radius: 8px;
+      background:
+        linear-gradient(145deg, rgba(255, 248, 233, 0.1), rgba(255, 248, 233, 0.045));
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.28);
+    }
+
+    .presenter-kicker {
+      color: #f6d795;
+      font-size: clamp(18px, 2.1vw, 30px);
+      font-weight: 900;
+    }
+
+    .presenter-page {
+      display: inline-flex;
+      margin-right: 10px;
+      padding: 3px 9px;
+      border: 1px solid rgba(200, 155, 60, 0.38);
+      border-radius: 999px;
+      background: rgba(200, 155, 60, 0.1);
+      color: #f6d795;
+    }
+
+    .presenter-card h2 {
+      color: #fffaf2;
+      font-size: clamp(42px, 7vw, 92px);
+      line-height: 1.08;
+    }
+
+    .presenter-lead {
+      max-width: 980px;
+      color: rgba(255, 248, 233, 0.84);
+      font-size: clamp(24px, 3vw, 42px);
+      line-height: 1.35;
+      font-weight: 800;
+    }
+
+    .presenter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .presenter-point {
+      min-width: 0;
+      min-height: 118px;
+      padding: clamp(16px, 2.2vw, 28px);
+      display: grid;
+      align-content: center;
+      gap: 6px;
+      border: 1px solid rgba(200, 155, 60, 0.25);
+      border-radius: 8px;
+      background: rgba(255, 250, 242, 0.08);
+    }
+
+    .presenter-point b {
+      color: #f6d795;
+      font-size: clamp(22px, 2.7vw, 38px);
+      line-height: 1.2;
+    }
+
+    .presenter-point span {
+      color: rgba(255, 248, 233, 0.86);
+      font-size: clamp(18px, 2.1vw, 30px);
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .presenter-flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .presenter-pill {
+      min-height: 58px;
+      padding: 10px 18px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 8px;
+      background: #fff8e9;
+      color: #181410;
+      font-size: clamp(20px, 2.4vw, 34px);
+      line-height: 1.25;
+      font-weight: 900;
+    }
+
+    .presenter-arrow {
+      color: #f6d795;
+      font-size: clamp(26px, 3vw, 42px);
+      font-weight: 900;
+    }
+
+    .presenter-note {
+      padding: clamp(16px, 2.2vw, 26px);
+      border-left: 6px solid #f6d795;
+      border-radius: 8px;
+      background: rgba(246, 215, 149, 0.12);
+      color: #fff8e9;
+      font-size: clamp(22px, 2.6vw, 36px);
+      line-height: 1.35;
+      font-weight: 900;
+    }
+
+    .presenter-mini {
+      color: rgba(255, 248, 233, 0.7);
+      font-size: clamp(16px, 1.5vw, 22px);
+      font-weight: 700;
+    }
+
+    /* ——— 桌面端卡片微提 & 按钮过渡 ——— */
+    @media (hover: hover) {
+      .info-box:hover,
+      .step-card:hover,
+      .mini-card:hover,
+      .asset-card:hover,
+      .timeline-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 34px rgba(68, 43, 17, 0.14);
+        border-color: rgba(200, 155, 60, 0.38);
+      }
+
+      .icon-button:hover,
+      .mode-button:hover {
+        transform: translateY(-1px);
+      }
+    }
+
+    .side-nav a {
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* ——— iPad 竖屏：Hero 比例调整 ——— */
+    @media (max-width: 1100px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 0.4fr);
+        padding: clamp(28px, 3vw, 42px);
+        gap: clamp(18px, 2vw, 30px);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .side-nav {
+        position: sticky;
+        top: 58px;
+        z-index: 14;
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 10px;
+        border-radius: var(--radius);
+        scrollbar-width: thin;
+      }
+
+      .side-nav a {
+        flex: 0 0 auto;
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+        padding: 7px 11px;
+        border: 1px solid rgba(18, 109, 108, 0.18);
+        background: rgba(255, 253, 247, 0.72);
+        white-space: nowrap;
+      }
+
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --page-pad: 12px;
+      }
+
+      body {
+        font-size: 15px;
+      }
+
+      /* 移动端隐藏金纹侧柱 */
+      body::before,
+      body::after {
+        display: none;
+      }
+
+      /* 移动端简化 hero 与 section 纹理 */
+      .hero {
+        background:
+          radial-gradient(circle at 26% 16%, rgba(246, 215, 149, 0.23), transparent 30%),
+          radial-gradient(circle at 86% 18%, rgba(178, 58, 43, 0.22), transparent 32%),
+          linear-gradient(135deg, #2d2117 0%, #17110c 52%, #0f0b08 100%),
+          url("assets/images/paper-texture.png");
+        background-size: auto, auto, auto, 300px 300px;
+        background-position: 0 0, 0 0, 0 0, 0 0;
+        background-repeat: no-repeat;
+      }
+
+      .topbar-inner {
+        padding: 9px 12px;
+        gap: 6px;
+      }
+
+      .brand {
+        display: block;
+        max-width: calc(100vw - 118px);
+      }
+
+      .brand strong {
+        display: block;
+        font-size: 16px;
+      }
+
+      .brand span {
+        display: block;
+        max-width: 52vw;
+        font-size: 12px;
+      }
+
+      .mode-button {
+        min-height: 34px;
+        padding: 0 8px;
+        font-size: 13px;
+      }
+
+      .top-actions .icon-button {
+        display: none;
+      }
+
+      .hero {
+        margin-top: 14px;
+        padding: 22px 16px;
+      }
+
+      .hero-copy {
+        padding: 0;
+      }
+
+      h1 {
+        font-size: clamp(30px, 9vw, 38px);
+        word-break: break-all;
+      }
+
+      .title-chunk {
+        display: block;
+      }
+
+      .title-chunk:nth-child(3) {
+        margin-left: 0;
+      }
+
+      .title-chunk + .title-chunk::before {
+        content: "";
+      }
+
+      .hero-points,
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .media-grid,
+      .asset-pair-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .content {
+        gap: 28px;
+      }
+
+      .section-header,
+      .section-body {
+        padding: 16px;
+      }
+
+      .asset-row-summary,
+      .asset-pair-grid {
+        padding: 16px;
+      }
+
+      .asset-stage {
+        min-height: 220px;
+        padding: 12px;
+      }
+
+      .section-header {
+        grid-template-columns: 5px minmax(0, 1fr);
+        gap: 10px;
+      }
+
+      /* 移动端去除 section-header 金纹装饰 */
+      .section-header,
+      #start .section-header,
+      #timeline .section-header,
+      #tactic .section-header,
+      #god .section-header {
+        background:
+          linear-gradient(90deg, rgba(239, 225, 201, 0.96), rgba(255, 249, 236, 0.88));
+      }
+
+      .section-body {
+        gap: 20px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+
+      .time-label {
+        font-size: 20px;
+      }
+
+      .flow {
+        display: grid;
+      }
+
+      .arrow {
+        display: none;
+      }
+
+      .pill {
+        justify-content: flex-start;
+        border-radius: 8px;
+      }
+
+      .position-grid {
+        grid-template-columns: repeat(3, minmax(42px, 1fr));
+      }
+
+      .presenter-slide {
+        min-height: calc(100svh - 67px);
+        padding: 14px 12px;
+      }
+
+      .presenter-card {
+        min-height: calc(100svh - 96px);
+        padding: 22px 16px;
+        gap: 16px;
+      }
+
+      .presenter-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .presenter-point {
+        min-height: 86px;
+      }
+
+      .presenter-flow {
+        display: grid;
+      }
+
+      .presenter-arrow {
+        display: none;
+      }
+
+      .presenter-pill {
+        justify-content: flex-start;
+      }
+    }
+
+    @media print {
+      .topbar,
+      .side-nav {
+        display: none;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .hero,
+      .layout {
+        display: block;
+      }
+
+      .section {
+        break-inside: avoid;
+        box-shadow: none;
+        margin: 14px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell" id="top">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#top" aria-label="回到顶部">
+          <strong>河北四挺柱 / 四傻</strong>
+          <span>《战三国》新手攻略 v0.2 静态网页第一版</span>
+        </a>
+        <div class="top-actions">
+          <button class="mode-button" type="button" id="logoutBtn" title="退出登录">退出</button>
+          <button class="mode-button" type="button" id="presenterToggle">直播模式</button>
+          <a class="icon-button" href="#top" title="回到顶部" aria-label="回到顶部">↑</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="lookup-mode">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">新手入门阵容</p>
+          <h1 id="page-title"><span class="title-chunk">《战三国》</span><span class="title-chunk">河北四挺柱 /</span><span class="title-chunk">四傻新手攻略</span></h1>
+          <p class="hero-lead">优先找颜良、文丑，用第一个棒棒糖补齐双雄；中期补河北四挺柱、四世三公、五子良将；25 波后进入神将阶段。</p>
+          <div class="hero-badges" aria-label="攻略标签">
+            <span class="hero-badge">新手友好</span>
+            <span class="hero-badge">四傻入门</span>
+            <span class="hero-badge">锦囊卡组</span>
+            <span class="hero-badge">直播讲解</span>
+          </div>
+          <div class="hero-points" aria-label="核心提醒">
+            <div class="hero-point">
+              <b>开局</b>
+              <span>颜良或文丑优先，没有则考虑袁绍或空城。</span>
+            </div>
+            <div class="hero-point">
+              <b>经济</b>
+              <span>要升就尽量升到 10 级，不把钱分散给挂件。</span>
+            </div>
+            <div class="hero-point">
+              <b>后期</b>
+              <span>双神刘备 + 神太史慈，神孙权没被 ban 基本也要拿。</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="quick-panel" aria-labelledby="quick-panel-title">
+          <h2 id="quick-panel-title">一分钟速览</h2>
+          <ol>
+            <li>优先选颜良或文丑。</li>
+            <li>第一个棒棒糖复制另一个，先凑双雄。</li>
+            <li>升将顺序：颜良 → 第一个文丑 → 第二个文丑 / 搜羁绊 → 田丰。</li>
+            <li>羁绊路线：双雄过渡 → 河北四挺柱 / 四世三公 → 五子良将 → 桃源。</li>
+            <li>25 波后搜神太史慈、拿双神刘备，神孙权没被 ban 就尽量拿。</li>
+          </ol>
+          <div class="quote">不乱花钱，锦囊 ban 对，神将选对，手戟和巨象用得好。</div>
+        </aside>
+      </section>
+
+      <div class="layout">
+        <nav class="side-nav" aria-label="页面导航">
+          <a href="#overview">阵容定位</a>
+          <a href="#start">开局四选一</a>
+          <a href="#timeline">1-25 波时间线</a>
+          <a href="#upgrade">升将顺序</a>
+          <a href="#bond">羁绊优先级</a>
+          <a href="#tactic">锦囊选择</a>
+          <a href="#gear">装备分配</a>
+          <a href="#god">神将体系</a>
+          <a href="#position">站位</a>
+          <a href="#matchup">对阵思路</a>
+        </nav>
+
+        <div class="content">
+          <section class="section" id="overview">
+            <div class="section-header">
+              <div>
+                <div class="section-kicker">01 / 定位</div>
+                <h2>阵容定位</h2>
+                <p>河北四挺柱，玩家俗称“四傻”，是一套比较适合新手入门的阵容。</p>
+              </div>
+            </div>
+            <div class="section-body">
+              <div class="grid-2">
+                <div class="info-box">
+                  <h3>优点</h3>
+                  <ul>
+                    <li>开局目标明确：优先找颜良、文丑。</li>
+                    <li>前期过渡简单：颜良 + 文丑凑“双雄”后，前期战斗力比较稳定。</li>
+                    <li>中期路线清楚：补河北四挺柱、四世三公、五子良将。</li>
+                    <li>后期没有特别明显的天敌，大部分对局都能打，更多看经济、神将和操作。</li>
+                    <li>对后排流有优势，文丑后期能冲后排。</li>
+                  </ul>
+                </div>
+                <div class="info-box">
+                  <h3>缺点</h3>
+                  <ul>
+                    <li>依赖正确锦囊卡组和 ban 位。</li>
+                    <li>需要正确分配装备，尤其是羽扇、火灵珠、七进七出、神速。</li>
+                    <li>后期需要会用手戟、巨象、神将针对。</li>
+                    <li>打传统五虎略吃亏，但不是大劣。</li>
+                    <li>打典韦流要看场上有没有神孙策、神诸葛等针对手段。</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="callout">
+                新手记忆点：不乱花钱，锦囊 ban 对，神将选对，手戟和巨象用得好，基本就能进决赛。
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="start">
+            <div class="section-header">
+              <div>
+                <div class="section-kicker">02 / 开局</div>
+                <h2>开局四选一与棒棒糖</h2>
+                <p>开局的核心是尽快凑颜良 + 文丑的双雄。</p>
+              </div>
+            </div>
+            <div class="section-body">
+              <div class="grid-4">
+                <div class="step-card">
+                  <div class="step-no">1</div>
+                  <h3>颜良</h3>
+                  <p>开局四选一最优先目标之一。拿到后，用第一个棒棒糖复制文丑。</p>
+                </div>
+                <div class="step-card">
+                  <div class="step-no">2</div>
+                  <h3>文丑</h3>
+                  <p>开局四选一最优先目标之一。拿到后，用第一个棒棒糖复制颜良。</p>
+                </div>
+                <div class="step-card">
+                  <div class="step-no">3</div>
+                  <h3>袁绍</h3>
+                  <p>如果没有颜良、文丑，可以选袁绍；后续来颜良、文丑时能直接进体系。</p>
+                </div>
+                <div class="step-card">
+                  <div class="step-no">4</div>
+                  <h3>空城</h3>
+                  <p>连适合体系的将都没有时可以空城，优先拿城墙和镐子，稳血量和经济。</p>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="mini-card">
+                  <h3>有将开局</h3>
+                  <p>有颜良、文丑并且能直接打钱时，可以优先考虑向死而生、横征暴敛这类现金锦囊，加速升将。</p>
+                </div>
+                <div class="mini-card">
+                  <h3>空城开局</h3>
+                  <p>不乱上临时武将，锦囊优先城墙和镐子，保证自己不被入太多，同时保住经济。</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="timeline">
+            <div class="section-header">
+              <div>
+                <div class="section-kicker">03 / 节奏</div>
+                <h2>1-25 波时间线</h2>
+                <p>前 25 波先把核心武将与羁绊处理好，25 波后重心转向神将。</p>
+              </div>
+            </div>
+            <div class="section-body">
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="time-label">1-10 波<br>双雄过渡</div>
+                  <div>
+                    <ul>
+                      <li>找颜良、文丑。</li>
+                      <li>用棒棒糖复制缺的那个。</li>
+                      <li>凑双雄。</li>
+                      <li>优先升颜良，再升第一个文丑。</li>
+                      <li>根据开局强度决定先拿现金还是先拿城墙、镐子。</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="time-label">10-20 波<br>升核心，搜羁绊</div>
+                  <div>
+                    <ul>
+                      <li>升颜良。</li>
+                      <li>升第一个文丑。</li>
+                      <li>看局势决定是升第二个文丑，还是先搜河北四挺柱、四世三公。</li>
+                      <li>如果一对颜良 + 文丑已经够打钱、够守家，可以先搜羁绊。</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="time-label">20-25 波<br>补突破，补体系</div>
+                  <div>
+                    <ul>
+                      <li>补双田丰。</li>
+                      <li>补于禁和五子良将体系。</li>
+                      <li>经济好时，考虑突破颜良和文丑。</li>
+                      <li>于禁可以根据经济后置。</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="time-label">25 波后<br>开始搜神</div>
+                  <div>
+                    <ul>
+                      <li>搜神太史慈。</li>
+                      <li>拿双神刘备。</li>
+                      <li>如果神孙权没被 ban，尽量拿神孙权。</li>
+                      <li>根据对手阵容补神孙策、神周瑜、神诸葛等针对神。</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="upgrade">
+            <div class="section-header">
+              <div>
+                <div class="section-kicker">04 / 升将</div>
+                <h2>升将顺序</h2>
+                <p>无限锦囊模式下，升将原则是“要升就升到 10 级，要么就先不升”。</p>
+              </div>
+            </div>
+            <div class="section-body">
+              <div class="flow" aria-label="推荐升将顺序">
+                <span class="pill">颜良</span><span class="arrow">→</span>
+                <span class="pill">第一个文丑</span><span class="arrow">→</span>
+                <span class="pill">第二个文丑 / 搜关键羁绊</span><span class="arrow">→</span>
+                <span class="pill">田丰</span><span class="arrow">→</span>
+                <span class="pill">于禁看经济后置</span>
+              </div>
+              <div class="grid-3">
+                <div class="mini-card">
+                  <h3>田丰</h3>
+                  <p>在颜良和双文丑都升完后再升。</p>
+                </div>
+                <div class="mini-card">
+                  <h3>袁绍、袁术</h3>
+                  <p>前中期不升，主要当挂件。袁绍通常大后期才考虑升和吃魂。</p>
+                </div>
+                <div class="mini-card">
+                  <h3>突破时机</h3>
+                  <p>建议等颜良 + 双文丑全部 10 级后，再考虑突破。</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="bond">
+            <div class="section-header">
+              <div>
+                <div class="section-kicker">05 / 羁绊</div>
+                <h2>羁绊优先级</h2>
+                <p>先稳定过渡，再补中后期体系，桃源放最后。</p>
+              </div>
+            </div>
+            <div class="section-body">
+              <div class="flow" aria-label="羁绊路线">
+                <span class="pill">双雄过渡</span><span class="arrow">→</span>
+                <span class="pill">河北四挺柱 / 四世三公</span><span class="arrow">→</span>
+                <span class="pill">五子良将</span><span class="arrow">→</span>
+                <span class="pill">桃源</span>
+              </div>
+              <div class="grid-2">
+                <div class="mini-card">
+                  <h3>双雄</h3>
+                  <p>由颜良 + 文丑组成，是前期核心过渡。</p>
+                </div>
+                <div class="mini-card">
+                  <h3>河北四挺柱与四世三公</h3>
+                  <p>这两个都关键。不是必须死等河北四挺柱，有时双雄 + 四世三公也已经很强。</p>
+                </div>
+                <div class="mini-card">
+                  <h3>五子良将</h3>
+                  <p>属于中后期补强，主要是为了于禁等体系效果。</p>
+                </div>
+                <div class="mini-card">
+                  <h3>桃源</h3>
+                  <p>25 波前桃源对非蜀国单位不生效；25 波后人口紧张，通常要等有圣光或神脉门挂一级过渡后，再上刘备 + 张飞凑桃源。</p>
+                </div>
+              </div>
+              <div class="callout">
+                桃源效果理解：小桃源开局 4 秒无敌；加儿子后是大桃源 6 秒；再加神刘备 8 秒。
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="tactic">
+            <div class="section-header">
+              <div>
+                <div class="section-kicker">06 / 锦囊</div>
+                <h2>锦囊选择</h2>
+                <p>具体 ban 位后续应结合游戏内截图再做图示；当前页面只整理母稿给出的方向。点击展开可查看每级锦囊卡组截图。</p>
+              </div>
+            </div>
+            <div class="section-body">
+              <div class="tactic-groups" aria-label="锦囊卡组图片">
+                <details class="asset-row-group">
+                  <summary class="asset-row-summary">
+                    <div>
+                      <h3>一级 / 二级锦囊卡组</h3>
+                      <p>一个按钮同时展开或收起一级、二级锦囊截图。</p>
+                    </div>
+                  </summary>
+                  <div class="asset-pair-grid">
+                    <article class="asset-card">
+                      <div class="asset-card-header">
+                        <h3>一级锦囊模块</h3>
+                      </div>
+                      <div class="asset-stage">
+                        <img class="asset-image" data-src="assets/images/四傻_一级锦囊卡组.png" alt="四傻一级锦囊卡组">
+                        <div class="asset-placeholder" id="tactic-placeholder">
+                          <div>
+                            <strong>一级锦囊卡组【截图即将上线】</strong>
+                            <span>即将上线：assets/images/四傻_一级锦囊卡组.png</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="asset-caption">
+                        <p>一级锦囊按母稿整理：有将开局可优先现金锦囊，空城开局优先城墙和镐子。</p>
+                        <div class="guide-labels" aria-label="一级锦囊标签">
+                          <span class="guide-label required">必选：三个破镐子、扩充军营、蓄力、战场治疗</span>
+                          <span class="guide-label recommended">推荐：一级三尖刀</span>
+                          <span class="guide-label situational">看情况：向死而生、横征暴敛、城墙、镐子</span>
+                          <span class="guide-label avoid">不推荐：暴虐</span>
+                          <span class="guide-label pending">待确认：当前版本池子和 ban 位</span>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="asset-card">
+                      <div class="asset-card-header">
+                        <h3>二级锦囊模块</h3>
+                      </div>
+                      <div class="asset-stage">
+                        <img class="asset-image" data-src="assets/images/四傻_二级锦囊卡组.png" alt="四傻二级锦囊卡组">
+                        <div class="asset-placeholder">
+                          <div>
+                            <strong>二级锦囊卡组【截图即将上线】</strong>
+                            <span>即将上线：assets/images/四傻_二级锦囊卡组.png</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="asset-caption">
+                        <p>二级锦囊按母稿整理：二级火灵珠用于补齐三组羽扇 + 火灵珠的需求。</p>
+                        <div class="guide-labels" aria-label="二级锦囊标签">
+                          <span class="guide-label required">必选：两个铁镐、人口、战场治疗、城墙、两个神速、火灵珠</span>
+                          <span class="guide-label situational">看情况：开孔器</span>
+                          <span class="guide-label avoid">不推荐：二级三尖刀、玄武玉</span>
+                          <span class="guide-label pending">待确认：当前版本池子和 ban 位</span>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                </details>
+
+                <details class="asset-row-group">
+                  <summary class="asset-row-summary">
+                    <div>
+                      <h3>三级 / 四级锦囊卡组</h3>
+                      <p>一个按钮同时展开或收起三级、四级锦囊截图。</p>
+                    </div>
+                  </summary>
+                  <div class="asset-pair-grid">
+                    <article class="asset-card">
+                      <div class="asset-card-header">
+                        <h3>三级锦囊模块</h3>
+                      </div>
+                      <div class="asset-stage">
+                        <div class="asset-stage-inner">
+                          <div class="asset-stage-label">三级锦囊卡组（上）</div>
+                          <img class="asset-image" data-src="assets/images/四傻_三级锦囊卡组(上).png" alt="四傻三级锦囊卡组上">
+                          <div class="asset-placeholder">
+                            <div>
+                              <strong>三级锦囊卡组（上）【截图即将上线】</strong>
+                              <span>即将上线：assets/images/四傻_三级锦囊卡组(上).png</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="asset-stage">
+                        <div class="asset-stage-inner">
+                          <div class="asset-stage-label">三级锦囊卡组（下）</div>
+                          <img class="asset-image" data-src="assets/images/四傻_三级锦囊卡组(下).png" alt="四傻三级锦囊卡组下">
+                          <div class="asset-placeholder">
+                            <div>
+                              <strong>三级锦囊卡组（下）【截图即将上线】</strong>
+                              <span>即将上线：assets/images/四傻_三级锦囊卡组(下).png</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="asset-caption">
+                        <p>三级锦囊按母稿整理：上、下两张图合并在同一个折叠模块内；羽扇和火灵珠是四傻核心装备来源，七进七出优先给颜良。</p>
+                        <div class="guide-labels" aria-label="三级锦囊标签">
+                          <span class="guide-label recommended">推荐：银镐、羽扇、火灵珠、神魔附体、七进七出、开孔器、城墙、神速</span>
+                          <span class="guide-label pending">待确认：当前版本池子和 ban 位</span>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="asset-card">
+                      <div class="asset-card-header">
+                        <h3>四级锦囊模块</h3>
+                      </div>
+                      <div class="asset-stage">
+                        <img class="asset-image" data-src="assets/images/四傻_四级锦囊卡组.png" alt="四傻四级锦囊卡组">
+                        <div class="asset-placeholder">
+                          <div>
+                            <strong>四级锦囊卡组【截图即将上线】</strong>
+                            <span>即将上线：assets/images/四傻_四级锦囊卡组.png</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="asset-caption">
+                        <p>四级锦囊按母稿整理：人口和神将基本大多数阵容都要拿，神将尤其关键。</p>
+                        <div class="guide-labels" aria-label="四级锦囊标签">
+                          <span class="guide-label recommended">推荐：河北双雄、神魔附体、群之魂、圣光之国、人口、神将</span>
+                          <span class="guide-label situational">看情况：绝境逢生、经济类锦囊</span>
+                          <span class="guide-label pending">待确认：当前版本池子和 ban 位</span>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                </details>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>等级</th>
+                      <th>核心方向</th>
+                      <th>备注</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>一级锦囊</td>
+                      <td>三个破镐子、扩充军营、蓄力、战场治疗、一级三尖刀、向死而生、横征暴敛、城墙、镐子</td>
+                      <td>一级三尖刀推荐拿，这样二级不用选三尖刀。有将开局可优先现金锦囊；空城开局优先城墙和镐子。暴虐不推荐。</td>
+                    </tr>
+                    <tr>
+                      <td>二级锦囊</td>
+                      <td>两个铁镐、人口、战场治疗、城墙、两个神速、火灵珠</td>
+                      <td>二级火灵珠用于补齐三组羽扇 + 火灵珠的需求。二级三尖刀正常不选；玄武玉不选；开孔器看情况。</td>
+                    </tr>
+                    <tr>
+                      <td>三级锦囊</td>
+                      <td>银镐、羽扇、火灵珠、神魔附体、七进七出、开孔器、城墙、神速</td>
+                      <td>三级羽扇和火灵珠是四傻核心装备来源。七进七出优先给颜良。</td>
+                    </tr>
+                    <tr>
+                      <td>四级锦囊</td>
+                      <td>河北双雄、神魔附体、群之魂、圣光之国、人口、神将、绝境逢生、经济类锦囊</td>
+                      <td>群之魂拿两个即可。人口和神将基本大多数阵容都要拿，神将尤其关键。绝境逢生和经济类锦囊按局势取舍。</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="grid-2">
+                <div class="mini-card">
+                  <h3>四级向死而生</h3>
+                  <p>如果已经交了雷，又快死了，急需钱，可以选四级向死而生拿 10 万；代价是后面没有雷，相当于封雷。</p>
+                </div>
+                <div class="mini-card">
+                  <h3>横征暴敛</h3>
+                  <p>如果还能守住，只是急需钱，可以选横征暴敛，它不会封雷。</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="gear">
+            <div class="section-header">
+              <div>
+                <div class="section-kicker">07 / 装备</div>
+                <h2>装备分配</h2>
+                <p>核心分配围绕颜良、双文丑、神太史慈、神孙权和主公装备。</p>
+              </div>
+            </div>
+            <div class="section-body">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>装备 / 方案</th>
+                      <th>适用单位</th>
+                      <th>分配说明</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>羽扇、火灵珠、七进七出</td>
+                      <td>颜良</td>
+                      <td>颜良是后排输出与成长核心，七进七出优先给颜良。</td>
+                    </tr>
+                    <tr>
+                      <td>羽扇、火灵珠</td>
+                      <td>双文丑</td>
+                      <td>双文丑核心装备。后期文丑魂了之后，再考虑奋迅。</td>
+                    </tr>
+                    <tr>
+                      <td>奋迅</td>
+                      <td>文丑</td>
+                      <td>有次数限制，不建议两个文丑无脑同时跳，除非马上进入决赛圈且数量够用。</td>
+                    </tr>
+                    <tr>
+                      <td>盾甲、玉玺、三尖刀、玄武玉 / 开孔</td>
+                      <td>神太史慈 112</td>
+                      <td>纯输出，通常沉底，对位别人关键将。玄武玉 / 开孔视情况。</td>
+                    </tr>
+                    <tr>
+                      <td>盾甲、三尖刀、玄武玉</td>
+                      <td>神太史慈 121</td>
+                      <td>光环 + 肉，站中排，左右都可以；不再需要玉玺。</td>
+                    </tr>
+                    <tr>
+                      <td>七进七出、可吞装备</td>
+                      <td>神孙权</td>
+                      <td>没被 ban 基本必备。尽量多吞装备，并配七进七出，避免被控制链控死。</td>
+                    </tr>
+                    <tr>
+                      <td>寒冰剑 / 手戟、仁王盾、巨象、玄武玉、太平清领道</td>
+                      <td>主公</td>
+                      <td>强势局寒冰剑，弱势局手戟；防具后期仁王盾，坐骑巨象，玉和书基本固定。</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="grid-2">
+                <div class="mini-card">
+                  <h3>颜良</h3>
+                  <p>核心：羽扇、火灵珠、七进七出。颜良是后排输出与成长核心，七进七出优先给颜良。</p>
+                </div>
+                <div class="mini-card">
+                  <h3>文丑</h3>
+                  <p>双文丑核心：羽扇、火灵珠。后期文丑魂了之后，再考虑奋迅。</p>
+                </div>
+                <div class="mini-card">
+                  <h3>神太史慈 112</h3>
+                  <p>定位：纯输出，通常沉底，对位别人关键将。装备：盾甲、玉玺、三尖刀、玄武玉 / 开孔视情况。</p>
+                </div>
+                <div class="mini-card">
+                  <h3>神太史慈 121</h3>
+                  <p>定位：光环 + 肉，站中排，左右都可以。装备：盾甲、三尖刀、玄武玉；不再需要玉玺。</p>
+                </div>
+                <div class="mini-card">
+                  <h3>神孙权</h3>
+                  <p>没被 ban 基本必备。尽量多吞装备，需要七进七出，避免被控制链控死。</p>
+                  <div class="tag-list">
+                    <span class="tag">孟德旧书</span>
+                    <span class="tag">孙子兵法</span>
+                    <span class="tag">玉玺</span>
+                    <span class="tag">三尖刀</span>
+                    <span class="tag">贯石斧</span>
+                    <span class="tag">雷灵珠</span>
+                    <span class="tag">玄武玉 / 青龙玉</span>
+                  </div>
+                </div>
+                <div class="mini-card">
+                  <h3>主公装备</h3>
+                  <p>武器强势局寒冰剑，弱势局手戟。防具后期仁王盾。坐骑巨象。玉基本固定玄武玉，书基本固定太平清领道。</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="god">
+            <div class="section-header">
+              <div>
+                <div class="section-kicker">08 / 神将</div>
+                <h2>神将体系</h2>
+                <p>固定框架先拿稳，再根据对手阵容补针对神。</p>
+              </div>
+            </div>
+            <div class="section-body">
+              <div class="grid-3">
+                <div class="info-box">
+                  <h3>固定神将</h3>
+                  <ul>
+                    <li>双神刘备。</li>
+                    <li>神太史慈。</li>
+                    <li>神孙权如果没被 ban，基本也要拿。</li>
+                  </ul>
+                </div>
+                <div class="info-box">
+                  <h3>神刘备</h3>
+                  <ul>
+                    <li>一个神刘备设置开局秒爆。</li>
+                    <li>另一个神刘备设置开局 6 秒爆。</li>
+                    <li>新手建议用自动爆，降低操作压力。</li>
+                  </ul>
+                </div>
+                <div class="info-box">
+                  <h3>神曹休</h3>
+                  <ul>
+                    <li>前中期很好用。</li>
+                    <li>重点作用是减攻速。</li>
+                    <li>第五神、第六神时，根据决赛对手阵容决定是否替换。</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>神将</th>
+                      <th>母稿定位</th>
+                      <th>注意点</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>神太史慈</td>
+                      <td>核心输出或核心前排光环神。</td>
+                      <td>如果迟迟不来，就是沉底；这种局很难打，但还是要继续刷。</td>
+                    </tr>
+                    <tr>
+                      <td>神孙权</td>
+                      <td>没被 ban 时是重要后期核心。</td>
+                      <td>要吃装备，并尽量配七进七出。</td>
+                    </tr>
+                    <tr>
+                      <td>神孙策</td>
+                      <td>根据对手阵容补的针对神。</td>
+                      <td>用于传统五虎、典韦流等对局中的针对。</td>
+                    </tr>
+                    <tr>
+                      <td>神周瑜</td>
+                      <td>根据对手阵容补的针对神。</td>
+                      <td>打吕布流时，可以用业炎处理吕布。</td>
+                    </tr>
+                    <tr>
+                      <td>神诸葛</td>
+                      <td>根据对手阵容补的针对神。</td>
+                      <td>可考虑吹小吕布、神吕布或关键单位。</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout">
+                神将池要点：刷到不想要的神可以卖掉；卖掉后，这一轮神将池里这个神不会再重复出。
+                <small>如果犹豫一个神到底要不要用，通常建议不要升，直接卖掉，奔着想要的神去。</small>
+              </div>
+              <div class="grid-2">
+                <div class="mini-card">
+                  <h3>开局随机 ban</h3>
+                  <p>开局会随机 ban 两到三个神。神关羽、神刘备、神司马、神太史慈不会被开局随机 ban。</p>
+                </div>
+                <div class="mini-card">
+                  <h3>神将池轮次</h3>
+                  <p>第一轮有些神可以出两个，比如神刘备、神周瑜、神张辽、神吕布等。第二轮基本刷新，但神太史慈第二轮没有，其他神大多只会出一个。</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="position">
+            <div class="section-header">
+              <div>
+                <div class="section-kicker">09 / 站位</div>
+                <h2>站位</h2>
+                <p>当前先做无素材示意，后续可替换为游戏截图标注版。</p>
+              </div>
+            </div>
+            <div class="section-body">
+              <div class="media-grid" aria-label="站位图片">
+                <article class="asset-card wide">
+                  <div class="asset-card-header">
+                    <h3>站位模块</h3>
+                  </div>
+                  <div class="asset-stage">
+                    <img class="asset-image" data-src="assets/images/四傻_站位参考.png" alt="四傻站位参考">
+                    <div class="asset-placeholder" id="position-placeholder">
+                      <div>
+                        <strong>站位【截图即将上线】</strong>
+                        <span>即将上线：assets/images/四傻_站位参考.png</span>
+                        <div class="position-grid" aria-hidden="true">
+                          <div class="slot hot">文丑<br>顶门</div>
+                          <div class="slot">前排</div>
+                          <div class="slot">前排</div>
+                          <div class="slot">前排</div>
+                          <div class="slot hot">文丑<br>顶门</div>
+                          <div class="slot">中排</div>
+                          <div class="slot core">神太史慈<br>121</div>
+                          <div class="slot">中排</div>
+                          <div class="slot">中排</div>
+                          <div class="slot">中排</div>
+                          <div class="slot">后排</div>
+                          <div class="slot core">颜良</div>
+                          <div class="slot">后排</div>
+                          <div class="slot">后排</div>
+                          <div class="slot">后排</div>
+                          <div class="slot core">神刘备<br>沉底</div>
+                          <div class="slot">沉底</div>
+                          <div class="slot">沉底</div>
+                          <div class="slot">沉底</div>
+                          <div class="slot core">神刘备<br>沉底</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="asset-caption">
+                    <ul>
+                      <li>双文丑左右顶门。</li>
+                      <li>颜良中后排。</li>
+                      <li>两个神刘备左右沉底。</li>
+                      <li>神太史慈 112 沉底对关键将，121 可站中排。</li>
+                    </ul>
+                    <div class="guide-labels" aria-label="站位标签">
+                      <span class="guide-label recommended">推荐：双文丑左右顶门</span>
+                      <span class="guide-label recommended">推荐：两个神刘备左右沉底</span>
+                      <span class="guide-label recommended">推荐：颜良中后排</span>
+                      <span class="guide-label situational">看情况：神太史慈 112 沉底对关键将，121 可站中排</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="grid-3">
+                <div class="mini-card">
+                  <h3>常规站位</h3>
+                  <p>双文丑左右顶门。颜良中后排。两个神刘备左右沉底。神太史慈 112 沉底对关键将，121 可站中排。</p>
+                </div>
+                <div class="mini-card">
+                  <h3>神太史慈</h3>
+                  <p>112 沉底对关键将，121 可站中排。</p>
+                </div>
+                <div class="mini-card">
+                  <h3>神刘备</h3>
+                  <p>两个神刘备左右沉底。新手可以一个设置开局秒爆，一个设置开局 6 秒爆。</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="matchup">
+            <div class="section-header">
+              <div>
+                <div class="section-kicker">10 / 对阵</div>
+                <h2>对阵思路</h2>
+                <p>母稿给出的是方向性思路，具体站位截图仍在待校对项里。</p>
+              </div>
+            </div>
+            <div class="section-body">
+              <div class="grid-2">
+                <div class="mini-card">
+                  <h3>打传统五虎</h3>
+                  <p>传统五虎相对克制四傻，但不是大劣。应对方向：补神孙策；准备阶段看别人家，注意镜像对位。文丑能挡一挡魂赵云，但魂关羽会跳后排。</p>
+                </div>
+                <div class="mini-card">
+                  <h3>打典韦流</h3>
+                  <p>典韦魔免，不吃四傻很多法系伤害，所以有时难打。有神孙策会好打很多；没有神孙策、也没有神诸葛时，会难一些。神曹休减攻速也能针对，但要注意对手是否有水灵珠。</p>
+                </div>
+                <div class="mini-card">
+                  <h3>打后排流</h3>
+                  <p>四傻对很多后排流有优势。文丑后期冲后排能力强，可以对后排阵容造成很大压力。张角流、吕布流这类，四傻通常不怕。</p>
+                </div>
+                <div class="mini-card">
+                  <h3>打吕布流</h3>
+                  <p>可以考虑补神周瑜，用业炎处理吕布。也可以考虑神诸葛吹小吕布、神吕布或关键单位。</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <details class="section maintenance-note" id="terms">
+            <summary class="section-header">
+              <div>
+                <h2>维护备注：名词校对</h2>
+                <p>仅供维护网页、图片和直播字幕时核对，不作为玩家攻略正文展示。</p>
+              </div>
+            </summary>
+            <div class="section-body">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>正确写法</th>
+                      <th>不要写成</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>颜良</td><td>岩良、延良</td></tr>
+                    <tr><td>文丑</td><td>文抽</td></tr>
+                    <tr><td>田丰</td><td>填分、田分、铁分</td></tr>
+                    <tr><td>于禁</td><td>余进、虞晋、余敬</td></tr>
+                    <tr><td>袁绍</td><td>元绍</td></tr>
+                    <tr><td>袁术</td><td>元素</td></tr>
+                    <tr><td>太史慈</td><td>泰史词、态使词</td></tr>
+                    <tr><td>神太史慈</td><td>神态词、神泰斯</td></tr>
+                    <tr><td>神孙权</td><td>神尊拳、神存拳</td></tr>
+                    <tr><td>神孙策</td><td>神村策、神分策、神州鱼</td></tr>
+                    <tr><td>神曹休</td><td>神曹修、神朝修</td></tr>
+                    <tr><td>玉玺</td><td>已统一为玉玺</td></tr>
+                    <tr><td>孟德旧书</td><td>明德救赎</td></tr>
+                    <tr><td>贯石斧</td><td>贯石斧/符</td></tr>
+                    <tr><td>雷灵珠</td><td>雷霆珠</td></tr>
+                    <tr><td>奋迅</td><td>愤迅</td></tr>
+                    <tr><td>业炎</td><td>夜炎</td></tr>
+                    <tr><td>绝境逢生</td><td>已统一为绝境逢生</td></tr>
+                    <tr><td>白龙</td><td>不是业炎，白龙是范围沉默</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </main>
+
+    <main class="presenter-deck" aria-label="直播模式核心讲解">
+      <section class="presenter-slide" id="live-overview">
+        <div class="presenter-card">
+          <div class="presenter-kicker"><span class="presenter-page">01 / 08</span>一分钟速览</div>
+          <h2>先凑双雄，再进神将</h2>
+          <p class="presenter-lead">颜良或文丑开局，第一个棒棒糖补另一个；中期补羁绊，25 波后搜神。</p>
+          <div class="presenter-grid">
+            <div class="presenter-point">
+              <b>开局</b>
+              <span>颜良 / 文丑优先，没有再看袁绍或空城。</span>
+            </div>
+            <div class="presenter-point">
+              <b>中期</b>
+              <span>河北四挺柱、四世三公、五子良将。</span>
+            </div>
+            <div class="presenter-point">
+              <b>后期</b>
+              <span>双神刘备 + 神太史慈，神孙权没 ban 就拿。</span>
+            </div>
+            <div class="presenter-point">
+              <b>记忆点</b>
+              <span>钱别乱花，锦囊 ban 对，神将选对，手戟和巨象用好。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="presenter-slide" id="live-start">
+        <div class="presenter-card">
+          <div class="presenter-kicker"><span class="presenter-page">02 / 08</span>开局</div>
+          <h2>四选一只看核心</h2>
+          <div class="presenter-flow" aria-label="开局优先级">
+            <span class="presenter-pill">颜良</span>
+            <span class="presenter-arrow">→</span>
+            <span class="presenter-pill">文丑</span>
+            <span class="presenter-arrow">→</span>
+            <span class="presenter-pill">袁绍</span>
+            <span class="presenter-arrow">→</span>
+            <span class="presenter-pill">空城</span>
+          </div>
+          <div class="presenter-note">拿到颜良或文丑后，用第一个棒棒糖复制另一个，先凑双雄。</div>
+          <p class="presenter-mini">空城时优先城墙和镐子，稳血量和经济。</p>
+        </div>
+      </section>
+
+      <section class="presenter-slide" id="live-upgrade">
+        <div class="presenter-card">
+          <div class="presenter-kicker"><span class="presenter-page">03 / 08</span>升将顺序</div>
+          <h2>要升就升到 10 级</h2>
+          <div class="presenter-flow" aria-label="升将顺序">
+            <span class="presenter-pill">颜良</span>
+            <span class="presenter-arrow">→</span>
+            <span class="presenter-pill">第一个文丑</span>
+            <span class="presenter-arrow">→</span>
+            <span class="presenter-pill">第二个文丑 / 搜羁绊</span>
+            <span class="presenter-arrow">→</span>
+            <span class="presenter-pill">田丰</span>
+          </div>
+          <div class="presenter-note">突破等颜良 + 双文丑全部 10 级后再考虑。</div>
+        </div>
+      </section>
+
+      <section class="presenter-slide" id="live-tactic">
+        <div class="presenter-card">
+          <div class="presenter-kicker"><span class="presenter-page">04 / 08</span>锦囊核心</div>
+          <h2>现金、镐子、装备源</h2>
+          <div class="presenter-grid">
+            <div class="presenter-point">
+              <b>一级</b>
+              <span>破镐子、扩充军营、蓄力、战场治疗；三尖刀推荐。</span>
+            </div>
+            <div class="presenter-point">
+              <b>二级</b>
+              <span>铁镐、人口、战场治疗、城墙、神速、火灵珠。</span>
+            </div>
+            <div class="presenter-point">
+              <b>三级</b>
+              <span>羽扇、火灵珠是核心装备来源；七进七出优先颜良。</span>
+            </div>
+            <div class="presenter-point">
+              <b>四级</b>
+              <span>河北双雄、神魔附体、群之魂、圣光之国、人口、神将。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="presenter-slide" id="live-gear">
+        <div class="presenter-card">
+          <div class="presenter-kicker"><span class="presenter-page">05 / 08</span>装备分配</div>
+          <h2>先喂核心，不喂挂件</h2>
+          <div class="presenter-grid">
+            <div class="presenter-point">
+              <b>颜良</b>
+              <span>羽扇、火灵珠、七进七出。</span>
+            </div>
+            <div class="presenter-point">
+              <b>双文丑</b>
+              <span>羽扇、火灵珠；魂后再考虑奋迅。</span>
+            </div>
+            <div class="presenter-point">
+              <b>神太史慈</b>
+              <span>112 输出沉底；121 光环 + 肉站中排。</span>
+            </div>
+            <div class="presenter-point">
+              <b>主公</b>
+              <span>强势寒冰剑，弱势手戟；后期仁王盾、巨象。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="presenter-slide" id="live-god">
+        <div class="presenter-card">
+          <div class="presenter-kicker"><span class="presenter-page">06 / 08</span>神将选择</div>
+          <h2>固定框架先拿稳</h2>
+          <div class="presenter-grid">
+            <div class="presenter-point">
+              <b>双神刘备</b>
+              <span>一个开局秒爆，一个开局 6 秒爆。</span>
+            </div>
+            <div class="presenter-point">
+              <b>神太史慈</b>
+              <span>核心输出或核心前排光环神。</span>
+            </div>
+            <div class="presenter-point">
+              <b>神孙权</b>
+              <span>没被 ban 基本要拿，尽量多吞装备。</span>
+            </div>
+            <div class="presenter-point">
+              <b>神曹休</b>
+              <span>前中期好用，后期看对手决定是否替换。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="presenter-slide" id="live-position">
+        <div class="presenter-card">
+          <div class="presenter-kicker"><span class="presenter-page">07 / 08</span>站位</div>
+          <h2>文丑顶门，颜良靠后</h2>
+          <div class="presenter-grid">
+            <div class="presenter-point">
+              <b>双文丑</b>
+              <span>左右顶门。</span>
+            </div>
+            <div class="presenter-point">
+              <b>颜良</b>
+              <span>中后排。</span>
+            </div>
+            <div class="presenter-point">
+              <b>神太史慈</b>
+              <span>112 沉底对关键将；121 可站中排。</span>
+            </div>
+            <div class="presenter-point">
+              <b>神刘备</b>
+              <span>两个神刘备左右沉底。新手可以一个设置开局秒爆，一个设置开局 6 秒爆。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="presenter-slide" id="live-matchup">
+        <div class="presenter-card">
+          <div class="presenter-kicker"><span class="presenter-page">08 / 08</span>对阵思路</div>
+          <h2>看对手补针对神</h2>
+          <div class="presenter-grid">
+            <div class="presenter-point">
+              <b>传统五虎</b>
+              <span>略吃亏但不是大劣，补神孙策。</span>
+            </div>
+            <div class="presenter-point">
+              <b>典韦流</b>
+              <span>有神孙策会好打；注意水灵珠。</span>
+            </div>
+            <div class="presenter-point">
+              <b>后排流</b>
+              <span>四傻有优势，文丑后期能冲后排。</span>
+            </div>
+            <div class="presenter-point">
+              <b>吕布流</b>
+              <span>可考虑神周瑜业炎，或神诸葛吹关键单位。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>本页依据《战三国》河北四挺柱 / 四傻新手攻略 v0.2 母稿整理。锦囊 ban 位、截图标注、具体技能数据与对阵站位仍需后续校对。</p>
+    </footer>
+  </div>
+
+  <div class="image-modal" id="imageModal" aria-hidden="true" role="dialog" aria-label="图片放大查看">
+    <div class="image-modal-panel">
+      <button class="image-modal-close" type="button" id="imageModalClose" aria-label="关闭放大图片">×</button>
+      <img id="imageModalImg" alt="">
+      <div class="image-modal-caption" id="imageModalCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    // ========== 会员鉴权检查（纯前端，无后端） ==========
+    // 修改密码时，把下面的哈希值换成和 gate.js 中一样的值
+    const PASSWORD_HASH = "4e8ffb6a4fe6a90be48237d18a98ed06f95637388e75a13fd424fcafcabad0b0";
+
+    (function checkAuth() {
+      const TOKEN_KEY = "sz4s_auth";
+      const GATE_URL = "/gate.html";
+      const saved = localStorage.getItem(TOKEN_KEY);
+
+      if (!saved) {
+        window.location.replace(GATE_URL);
+        return;
+      }
+
+      try {
+        const data = JSON.parse(saved);
+        if (data.hash !== PASSWORD_HASH || data.expiry < Date.now()) {
+          localStorage.removeItem(TOKEN_KEY);
+          window.location.replace(GATE_URL);
+        }
+      } catch (e) {
+        localStorage.removeItem(TOKEN_KEY);
+        window.location.replace(GATE_URL);
+      }
+    })();
+
+    const toggle = document.getElementById("presenterToggle");
+
+    function applyPresenterMode(enabled) {
+      document.body.classList.toggle("presenter", enabled);
+      toggle.textContent = enabled ? "手机速查模式" : "直播模式";
+      toggle.setAttribute("aria-pressed", String(enabled));
+    }
+
+    applyPresenterMode(false);
+
+    toggle.addEventListener("click", () => {
+      const nextMode = !document.body.classList.contains("presenter");
+      applyPresenterMode(nextMode);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // ========== 退出登录 ==========
+    const logoutBtn = document.getElementById("logoutBtn");
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", () => {
+        if (confirm("确定要退出登录吗？")) {
+          localStorage.removeItem("sz4s_auth");
+          window.location.href = "/gate.html";
+        }
+      });
+    }
+
+    const navLinks = Array.from(document.querySelectorAll(".side-nav a[href^='#']"));
+    const navSections = navLinks
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+
+    function updateActiveNav() {
+      if (!navLinks.length || document.body.classList.contains("presenter")) return;
+      const anchorLine = 150;
+      let current = navSections[0];
+
+      navSections.forEach((section) => {
+        if (section.getBoundingClientRect().top <= anchorLine) {
+          current = section;
+        }
+      });
+
+      navLinks.forEach((link) => {
+        const isActive = link.getAttribute("href") === `#${current?.id}`;
+        link.classList.toggle("active", isActive);
+        if (isActive) {
+          link.setAttribute("aria-current", "true");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", updateActiveNav, { passive: true });
+    window.addEventListener("resize", updateActiveNav);
+    updateActiveNav();
+
+    const imageModal = document.getElementById("imageModal");
+    const imageModalImg = document.getElementById("imageModalImg");
+    const imageModalCaption = document.getElementById("imageModalCaption");
+    const imageModalClose = document.getElementById("imageModalClose");
+
+    function openImageModal(img) {
+      if (!img.src) return;
+      imageModalImg.src = img.currentSrc || img.src;
+      imageModalImg.alt = img.alt || "放大图片";
+      imageModalCaption.textContent = `${img.alt || "攻略图片"}，点击任意处关闭`;
+      imageModal.classList.add("open");
+      imageModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      imageModalClose.focus();
+    }
+
+    function closeImageModal() {
+      imageModal.classList.remove("open");
+      imageModal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      setTimeout(() => {
+        if (!imageModal.classList.contains("open")) {
+          imageModalImg.removeAttribute("src");
+          imageModalImg.alt = "";
+          imageModalCaption.textContent = "";
+        }
+      }, 300);
+    }
+
+    imageModalClose.addEventListener("click", closeImageModal);
+    imageModal.addEventListener("click", (event) => {
+      if (imageModal.classList.contains("open")) closeImageModal();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && imageModal.classList.contains("open")) {
+        closeImageModal();
+      }
+    });
+
+    document.querySelectorAll(".asset-image[data-src]").forEach((img) => {
+      const stage = img.closest(".asset-stage");
+      const card = img.closest(".asset-card");
+      const placeholderPath = stage?.querySelector(".asset-placeholder span");
+      const source = img.dataset.src;
+      const resolved = new URL(source, document.baseURI);
+      const displayPath = decodeURI(resolved.href);
+      const probe = new Image();
+
+      if (placeholderPath) {
+        placeholderPath.textContent = `正加载图片：${displayPath}`;
+      }
+
+      probe.onload = () => {
+        img.src = resolved.href;
+        img.tabIndex = 0;
+        img.setAttribute("role", "button");
+        img.title = "点击放大查看";
+        stage?.classList.add("has-image");
+        card?.classList.add("has-image");
+      };
+
+      probe.onerror = () => {
+        if (placeholderPath) {
+          placeholderPath.textContent = `加载中(若长时间显示，请检查图片路径)：${displayPath}`;
+        }
+        stage?.classList.add("missing-image");
+        card?.classList.add("missing-image");
+      };
+
+      probe.src = resolved.href;
+
+      img.addEventListener("click", () => openImageModal(img));
+      img.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openImageModal(img);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
